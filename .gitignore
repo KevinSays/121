@@ -23,3 +23,9 @@ Reference_Books/
 
 # NetAcad instructor resources (Cisco-licensed slides, errata) — never publish
 netacad/
+IT121_Catchup_TeachingScript.md
+# Cisco instructor resources (not for public distribution)
+Cybersecurity_Essentials_*.zip
+Cybersecurity_Essentials_*.pdf
+Cybersecurity_Essentials_*.xlsx
+build/

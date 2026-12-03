@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IT121 Catch-up – Modules 19–27 in One Session</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#f4eee1; --surface:#fbf8f0; --surface-2:#ebe3d2;
+    --text:#2b2420; --muted:#6a5d50; --border:#d6c9b1;
+    --accent:#b23a1e; --accent-soft:rgba(178,58,30,.10);
+    --accent-2:#7d590d; --accent-2-soft:rgba(125,89,13,.10);
+    --danger:#b0213d; --danger-soft:rgba(176,33,61,.10);
+    --correct:#406826; --correct-soft:rgba(64,104,38,.10);
+    --shadow:0 1px 0 rgba(60,40,20,.06), 0 6px 18px rgba(60,40,20,.08);
+    --mono:'IBM Plex Mono', monospace;
+    --display:'Shippori Mincho B1', 'Times New Roman', serif;
+    --sans:'Zen Kaku Gothic New', system-ui, sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth; font-size:112.5%;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation-duration:.001ms !important; transition-duration:.001ms !important;} }
+  body{ margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.55; -webkit-font-smoothing:antialiased;
+    background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='16'><g fill='none' stroke='%232b2420' stroke-opacity='.06' stroke-width='1'><circle cx='16' cy='-8' r='16' fill='%23f4eee1'/><circle cx='16' cy='-8' r='15'/><circle cx='16' cy='-8' r='10.88'/><circle cx='16' cy='-8' r='5.76'/><circle cx='0' cy='0' r='16' fill='%23f4eee1'/><circle cx='0' cy='0' r='15'/><circle cx='0' cy='0' r='10.88'/><circle cx='0' cy='0' r='5.76'/><circle cx='32' cy='0' r='16' fill='%23f4eee1'/><circle cx='32' cy='0' r='15'/><circle cx='32' cy='0' r='10.88'/><circle cx='32' cy='0' r='5.76'/><circle cx='16' cy='8' r='16' fill='%23f4eee1'/><circle cx='16' cy='8' r='15'/><circle cx='16' cy='8' r='10.88'/><circle cx='16' cy='8' r='5.76'/><circle cx='0' cy='16' r='16' fill='%23f4eee1'/><circle cx='0' cy='16' r='15'/><circle cx='0' cy='16' r='10.88'/><circle cx='0' cy='16' r='5.76'/><circle cx='32' cy='16' r='16' fill='%23f4eee1'/><circle cx='32' cy='16' r='15'/><circle cx='32' cy='16' r='10.88'/><circle cx='32' cy='16' r='5.76'/><circle cx='16' cy='24' r='16' fill='%23f4eee1'/><circle cx='16' cy='24' r='15'/><circle cx='16' cy='24' r='10.88'/><circle cx='16' cy='24' r='5.76'/></g></svg>"); }
+  a{ color:var(--accent); }
+  ::selection{ background:var(--accent-soft); }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
+
+  header.hero{ border-bottom:2px solid var(--border); padding:56px 0 40px; }
+  .eyebrow{ font-family:var(--mono); font-weight:600; font-size:.95rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  h1{ font-family:var(--display); font-weight:800; font-size:clamp(2.3rem,4.6vw,3.4rem); line-height:1.02; margin:.25em 0 .3em; text-wrap:balance; letter-spacing:-.01em; }
+  .hero p.lede{ max-width:62ch; font-size:1.1rem; color:var(--muted); margin:0 0 1.6em; }
+  .factrow{ display:flex; flex-wrap:wrap; gap:10px; }
+  .fact{ font-family:var(--mono); font-size:.9rem; letter-spacing:.02em; background:var(--surface); border:1px solid var(--border); padding:.4em .8em; display:flex; gap:.5em; }
+  .fact b{ color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.06em; font-size:.78rem; }
+
+  nav.index{ position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--accent); box-shadow:var(--shadow); }
+  nav.index .wrap{ display:flex; gap:4px; overflow-x:auto; padding:10px 24px; scrollbar-width:none; }
+  nav.index .wrap::-webkit-scrollbar{ display:none; }
+  nav.index a{ font-family:var(--mono); font-weight:600; letter-spacing:.04em; font-size:1rem; text-decoration:none; color:var(--muted); padding:.4em .9em; white-space:nowrap; border:1px solid transparent; text-transform:uppercase; }
+  nav.index a:hover{ color:var(--text); border-color:var(--border); background:var(--surface); }
+  nav.index a.toc-link{ color:var(--accent); border-right:1.5px solid var(--border); margin-right:8px; padding-right:16px; }
+  nav.index a.toc-link:hover{ background:var(--accent-soft); }
+
+  .back-to-top{ position:fixed; bottom:22px; right:22px; z-index:40; width:50px; height:50px;
+    background:var(--surface); border:1.5px solid var(--text); box-shadow:var(--shadow);
+    font-family:var(--display); font-size:1.4rem; color:var(--text); line-height:1;
+    display:flex; align-items:center; justify-content:center; padding:0; cursor:pointer; text-decoration:none;
+    opacity:0; visibility:hidden; transform:translateY(10px);
+    transition:opacity .25s ease, transform .25s ease, visibility 0s .25s; }
+  .back-to-top.show{ opacity:1; visibility:visible; transform:translateY(0); transition:opacity .25s ease, transform .25s ease, visibility 0s; }
+  .back-to-top:hover{ background:var(--accent-soft); border-color:var(--accent); color:var(--accent); }
+  .back-to-top:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+
+  section{ padding:52px 0; border-bottom:1px solid var(--border); }
+  section:last-of-type{ border-bottom:none; }
+  .section-head{ margin-bottom:28px; max-width:70ch; }
+  .kicker{ font-family:var(--mono); font-weight:600; font-size:.9rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-2); margin:0 0 .3em; }
+  h2{ font-family:var(--display); font-weight:800; font-size:clamp(1.6rem,2.8vw,2.2rem); margin:0 0 .2em; text-wrap:balance; letter-spacing:-.005em; }
+  .section-head p{ color:var(--muted); margin:.4em 0 0; }
+  h3{ font-family:var(--sans); font-weight:700; font-size:1.08rem; margin:26px 0 10px; }
+
+  .obj-list{ display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); list-style:none; margin:0; padding:0; }
+  .obj-list li{ background:var(--surface); border:1px solid var(--border); padding:16px 18px; box-shadow:var(--shadow); font-size:.95rem; }
+  .obj-list li::before{ content:"▹"; color:var(--accent); margin-right:.6em; font-weight:700; }
+
+  figure{ margin:36px 0 0; }
+  figure svg{ width:100%; height:auto; display:block; background:var(--surface); border:1px solid var(--border); }
+  figcaption{ font-size:.85rem; color:var(--muted); margin-top:.6em; }
+  .diagram-grid{ display:grid; gap:32px; grid-template-columns:1fr; }
+  @media(min-width:860px){ .diagram-grid{ grid-template-columns:1fr 1fr; } }
+
+  .model-table{ width:100%; border-collapse:collapse; margin:20px 0; font-size:.92rem; }
+  .model-table th{ font-family:var(--mono); font-weight:700; text-transform:uppercase; letter-spacing:.06em; font-size:.78rem; color:var(--muted); text-align:left; padding:10px 12px; border-bottom:2px solid var(--border); }
+  .model-table td{ padding:10px 12px; border-bottom:1px dashed var(--border); vertical-align:top; }
+  .model-table tr:last-child td{ border-bottom:none; }
+
+  .callout{ background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--accent-2); box-shadow:var(--shadow); padding:16px 20px; margin:22px 0; font-size:.92rem; }
+  .callout b{ color:var(--accent-2); }
+  .callout.xref{ font-family:var(--mono); font-size:.85rem; }
+  .callout.xref a{ font-weight:600; }
+
+  .toolbar{ display:flex; gap:10px; align-items:center; margin-bottom:20px; flex-wrap:wrap; }
+  button.btn{ font-family:var(--mono); font-weight:600; letter-spacing:.03em; text-transform:uppercase; font-size:.85rem; background:var(--surface); color:var(--text); border:1px solid var(--border); padding:.6em 1.1em; cursor:pointer; }
+  button.btn:hover{ border-color:var(--accent); color:var(--accent); }
+  button.btn:focus-visible, a:focus-visible, .flashcard:focus-visible, input:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  #cardProgress{ font-family:var(--mono); font-size:.95rem; color:var(--muted); }
+
+  .card-grid{ display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); }
+  .flashcard{ perspective:1200px; height:220px; cursor:pointer; border:none; background:none; padding:0; font-family:inherit; text-align:left; width:100%; color:var(--text); }
+  .flashcard-inner{ position:relative; width:100%; height:100%; transition:transform .5s cubic-bezier(.4,.2,.2,1); transform-style:preserve-3d; -webkit-transform-style:preserve-3d; will-change:transform; }
+  .flashcard.flipped .flashcard-inner{ transform:rotateY(180deg); -webkit-transform:rotateY(180deg); }
+  .flashcard-face{ position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; -moz-backface-visibility:hidden; border:1px solid var(--border); box-shadow:var(--shadow); padding:16px; display:flex; flex-direction:column; justify-content:center; }
+  .flashcard-face.front{ background:var(--surface); transform:translateZ(.5px); }
+  .flashcard-face.back{ background:var(--accent-soft); transform:rotateY(180deg) translateZ(.5px); overflow-y:auto; }
+  .flashcard-face .lbl{ font-family:var(--mono); font-weight:600; letter-spacing:.1em; text-transform:uppercase; font-size:.8rem; color:var(--accent-2); margin-bottom:.4em; }
+  .flashcard-face.front .term{ font-family:var(--mono); font-weight:700; font-size:1.15rem; letter-spacing:.01em; }
+  .flashcard-face.back .def{ font-size:.86rem; }
+  .flashcard.known .flashcard-face.front{ border-color:var(--correct); }
+
+  .quiz-q{ background:var(--surface); border:1px solid var(--border); padding:20px 22px; margin-bottom:18px; box-shadow:var(--shadow); }
+  .quiz-q .qtext{ font-weight:700; margin:0 0 14px; }
+  .quiz-q .qnum{ font-family:var(--mono); font-weight:700; color:var(--accent); margin-right:.5em; }
+  .choices{ display:grid; gap:8px; }
+  .choice{ text-align:left; font-family:var(--sans); font-size:.95rem; background:var(--surface-2); border:1px solid var(--border); padding:.7em .9em; cursor:pointer; color:var(--text); }
+  .choice:hover{ border-color:var(--accent); }
+  .choice.correct{ background:var(--correct-soft); border-color:var(--correct); }
+  .choice.incorrect{ background:var(--danger-soft); border-color:var(--danger); }
+  .choice[disabled]{ cursor:default; }
+  .explain{ margin-top:12px; font-size:.88rem; color:var(--muted); border-left:3px solid var(--accent-2); padding-left:12px; display:none; }
+  .explain.show{ display:block; }
+  #quizScore{ font-family:var(--mono); font-size:1rem; color:var(--muted); margin-bottom:16px; }
+
+  .example{ background:var(--surface); border:1px solid var(--border); padding:20px 22px; margin-bottom:16px; box-shadow:var(--shadow); }
+  .example h3{ font-family:var(--mono); font-weight:700; font-size:1.2rem; margin:0 0 8px; }
+  .example .tag{ display:inline-block; font-family:var(--mono); font-weight:600; font-size:.8rem; text-transform:uppercase; letter-spacing:.08em; color:var(--accent-2); background:var(--accent-2-soft); padding:.25em .6em; margin-bottom:10px; }
+  details.solution{ margin-top:12px; }
+  details.solution summary{ cursor:pointer; font-family:var(--mono); font-weight:600; letter-spacing:.03em; text-transform:uppercase; font-size:.85rem; color:var(--accent); list-style:none; display:inline-flex; align-items:center; gap:.4em; }
+  details.solution summary::-webkit-details-marker{ display:none; }
+  details.solution summary::before{ content:"▸"; transition:transform .15s; }
+  details.solution[open] summary::before{ transform:rotate(90deg); }
+  details.solution .solbody{ margin-top:10px; padding:14px 16px; background:var(--surface-2); font-size:.92rem; }
+
+  #glossarySearch{ width:100%; max-width:420px; font-family:var(--sans); font-size:.95rem; padding:.7em .9em; border:1px solid var(--border); background:var(--surface); color:var(--text); margin-bottom:16px; }
+  .alpha-nav{ display:flex; flex-wrap:wrap; gap:4px; margin-bottom:24px; }
+  .alpha-nav a{ font-family:var(--mono); font-weight:600; font-size:.9rem; width:1.9em; height:1.9em; display:flex; align-items:center; justify-content:center; border:1px solid var(--border); text-decoration:none; color:var(--muted); }
+  .alpha-nav a.has{ color:var(--text); }
+  .alpha-nav a.has:hover{ border-color:var(--accent); color:var(--accent); }
+  .glossary-letter{ font-family:var(--mono); font-weight:700; color:var(--accent); font-size:1.3rem; margin:22px 0 8px; }
+  dl.glossary{ margin:0; }
+  dl.glossary .gitem{ border-top:1px solid var(--border); padding:12px 0; }
+  dl.glossary dt{ font-family:var(--mono); font-weight:700; font-size:1.05rem; }
+  dl.glossary dd{ margin:.3em 0 0; color:var(--muted); font-size:.92rem; }
+  .gitem.hidden{ display:none; }
+
+  footer{ padding:32px 0 60px; }
+  footer p{ color:var(--muted); font-size:.9rem; font-family:var(--mono); letter-spacing:.02em; }
+
+  @media(max-width:600px){
+    .card-grid{ grid-template-columns:1fr; }
+    .obj-list{ grid-template-columns:1fr; }
+    .diagram-grid{ grid-template-columns:1fr; }
+    .factrow{ flex-direction:column; }
+  }
+  code{ font-family:var(--mono); font-size:.88em; color:var(--accent); background:var(--accent-soft); padding:.05em .35em; }
+  .callout.analogy{ border-left-color:var(--correct); }
+  .callout.analogy b{ color:var(--correct); }
+  .callout.analogy .lbl{ display:block; font-family:var(--mono); font-weight:700; font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:var(--correct); margin-bottom:.5em; }
+  .callout .src{ display:block; margin-top:.8em; font-family:var(--mono); font-size:.75rem; color:var(--muted); }
+  pre.log{ color-scheme:dark; scrollbar-color:#6a5d50 #2b2420; font-family:var(--mono); font-size:.72rem; line-height:1.5; background:#2b2420; color:#c9e0a8; border:1px solid var(--border); padding:14px 16px; overflow-x:auto; margin:12px 0; }
+  pre.log code{ background:none; padding:0; }
+  /* Visual pass (pilot 2026-10-16): fact cards, text + figure splits, inline diagrams */
+  .fcards{ display:grid; gap:12px; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); margin:18px 0; }
+  .fcard{ background:var(--surface); border:1px solid var(--border); border-top:3px solid var(--accent-2); box-shadow:var(--shadow); padding:12px 14px; font-size:.9rem; line-height:1.45; }
+  .fcard > b{ display:block; font-family:var(--mono); font-size:.8rem; letter-spacing:.03em; color:var(--accent-2); margin-bottom:.35em; }
+  .fcard.do{ border-top-color:var(--correct); } .fcard.do > b{ color:var(--correct); }
+  .fcard.dont{ border-top-color:var(--danger); } .fcard.dont > b{ color:var(--danger); }
+  .fcard ul{ margin:.2em 0 0; padding-left:1.1em; } .fcard li{ margin:.3em 0; }
+  .fcards.wide{ grid-template-columns:repeat(auto-fit, minmax(min(300px,100%), 1fr)); }
+  .fcard .k{ font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  .fcard > span{ display:block; } .fcard > span + span{ margin-top:.45em; }
+  .split{ display:grid; gap:24px; grid-template-columns:1fr; align-items:start; }
+  @media(min-width:860px){ .split{ grid-template-columns:1fr 1fr; } }
+  .split > figure{ margin-top:4px; }
+  figure.fig{ margin:22px 0; max-width:620px; }
+  figure svg text{ font-family:var(--mono); }
+  /* Phones: keep diagram labels readable; the figure scrolls sideways instead of shrinking */
+  @media(max-width:640px){
+    figure.fig, .split > figure{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    figure.fig svg, .split > figure svg{ min-width:500px; }
+    figure.fig.wide svg{ min-width:640px; }
+    figure.fig figcaption::before, .split > figure figcaption::before{ content:"Swipe the diagram sideways to see all of it. "; font-weight:700; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">IT121 · Catch-up session</p>
+    <h1>Modules 19–27 in One Session</h1>
+    <p class="lede">Class made it through Module 18. This page covers the nine modules left in one sitting, cut down to what the final exam asks about most: the lists, the numbers, and the pairs of terms that are easy to mix up. Every section links to the full write-up in Session 12, 13, or 15 if you want more depth. When you finish, take the practice final for Modules 19–27.</p>
+    <div class="factrow">
+      <span class="fact"><b>Covers</b> Modules 19–27</span>
+      <span class="fact"><b>Full detail</b> Sessions 12, 13 &amp; 15</span>
+      <span class="fact"><b>Then</b> <a href="IT121_PracticeFinal.html#m19-27">Practice final</a></span>
+    </div>
+  </div>
+</header>
+
+<nav class="index" aria-label="Section index">
+  <div class="wrap">
+    <a href="index.html" class="toc-link">↩ Contents</a>
+    <a href="#overview">How to use</a>
+    <a href="#m19">19 Protocols</a>
+    <a href="#m20">20 Security Data</a>
+    <a href="#m21">21 Alerts</a>
+    <a href="#m22">22 Governance</a>
+    <a href="#m23">23 Testing</a>
+    <a href="#m24">24 Threat Intel</a>
+    <a href="#m25">25 Vuln Assessment</a>
+    <a href="#m26">26 Risk</a>
+    <a href="#m27">27 Forensics &amp; IR</a>
+    <a href="#next">Test yourself</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ── OVERVIEW ── -->
+  <section id="overview">
+    <div class="section-head">
+      <p class="kicker">Overview</p>
+      <h2>How to use this page</h2>
+      <p>Nine modules in one session means leaving things out. What's here is what you need to know cold. Each module has a short <b>Know cold</b> summary, the tables or lists most likely to be tested, and an <b>Exam traps</b> box with the mix-ups that cost people points. The modules build on each other in three steps:</p>
+    </div>
+    <div class="fcards">
+      <div class="fcard"><b>Modules 19–21 · Watching</b><span>What the network looks like to an analyst: protocols and the technologies that hide them, the data and logs you collect, and how alerts are generated and judged.</span></div>
+      <div class="fcard"><b>Modules 22–26 · Managing</b><span>The rules and the measuring: governance and law, testing your own defenses, threat intelligence, scoring vulnerabilities, and deciding what to do about risk.</span></div>
+      <div class="fcard"><b>Module 27 · Responding</b><span>When something gets through: handling evidence, the Cyber Kill Chain, the Diamond Model, NIST incident response, and disaster recovery.</span></div>
+    </div>
+    <div class="callout">
+      <b>Study plan.</b> Read one module, then drill just that module on the <a href="IT121_PracticeFinal.html#m19-27">practice final</a> (untick the others). When all nine are done, take the full practice final, which covers all 27 modules like the real exam.
+    </div>
+  </section>
+
+  <!-- ── MODULE 19 ── -->
+  <section id="m19">
+    <div class="section-head">
+      <p class="kicker">Module 19 · Technologies and Protocols</p>
+      <h2>Protocols attackers abuse, and what hides them</h2>
+      <p><b>Know cold:</b> the protocols every network needs are the ones attackers like best, because their traffic is everywhere and rarely blocked. Many security technologies also take away part of the analyst's view.</p>
+    </div>
+    <h3>Protocols and how they're misused</h3>
+    <table class="model-table">
+      <thead><tr><th>Protocol</th><th>Port</th><th>What attackers do with it</th></tr></thead>
+      <tbody>
+        <tr><td><b>Syslog</b></td><td>UDP 514</td><td>Delete or alter log entries to hide their tracks. Defense: send logs to a separate, protected syslog server</td></tr>
+        <tr><td><b>NTP</b></td><td>UDP 123</td><td>Corrupt timestamps so events can't be lined up. Abuse open NTP servers to amplify DDoS attacks</td></tr>
+        <tr><td><b>DNS</b></td><td>53</td><td>Reach CnC servers, and <b>DNS tunneling</b>: exfiltrate data encoded in the names being looked up. Signs: long, random-looking subdomains, many TXT lookups</td></tr>
+        <tr><td><b>HTTP</b></td><td>TCP 80</td><td><b>Malicious iFrame</b> (hidden frame loads the attacker's content), <b>HTTP 302 cushioning</b> (redirect chains hide the source), <b>domain shadowing</b> (stolen domain credentials used to create malicious subdomains)</td></tr>
+        <tr><td><b>HTTPS</b></td><td>TCP 443</td><td>Encryption hides the content from the IPS. It still sees that a connection happened</td></tr>
+        <tr><td><b>SMTP / POP3 / IMAP</b></td><td>25 / 110 / 143</td><td>Phishing and malware delivery. SMTP sends between servers; POP3 downloads and removes; IMAP keeps mail on the server</td></tr>
+        <tr><td><b>ICMP</b></td><td>none</td><td>Ping sweeps for reconnaissance, DoS floods, and <b>ICMP tunneling</b> (data hidden in echo payloads)</td></tr>
+      </tbody>
+    </table>
+    <h3>Technologies that hide traffic from the analyst</h3>
+    <div class="fcards">
+      <div class="fcard"><b>NAT / PAT</b><span>Outside logs show only the public address. You need the router's translation logs, with accurate time, to find the inside host.</span></div>
+      <div class="fcard"><b>Encryption and tunneling</b><span>VPNs and HTTPS hide the payload from IDS/IPS. Tunneling hides one protocol inside another, allowed one.</span></div>
+      <div class="fcard"><b>Peer-to-peer (P2P)</b><span>Hosts connect directly: file sharing, processor sharing, messaging. Spreads malware and leaks data.</span></div>
+      <div class="fcard"><b>Tor</b><span>Anonymous browsing through layered encryption over volunteer relays. No single relay knows both the sender and the destination.</span></div>
+      <div class="fcard"><b>Load balancing</b><span>One name maps to many addresses. The load balancing manager's (LBM) health probes can look like suspicious traffic.</span></div>
+      <div class="fcard"><b>ACLs</b><span>Can give a false sense of security. Attackers send traffic that fits the allowed ports, such as tunneling over DNS.</span></div>
+    </div>
+    <div class="callout">
+      <b>Exam traps.</b> NTP abuse in a DDoS uses <b>UDP 123</b>. The syslog <i>server daemon</i> is what accepts log messages from devices. Tor's job is <b>anonymity</b>, not speed or encryption for its own sake.
+    </div>
+    <div class="callout xref">Full detail: <a href="IT121_Session12.html#protocols">Session 12, Monitoring Common Protocols</a> and <a href="IT121_Session12.html#sectech">Security Technologies</a>.</div>
+  </section>
+
+  <!-- ── MODULE 20 ── -->
+  <section id="m20">
+    <div class="section-head">
+      <p class="kicker">Module 20 · Network Security Data</p>
+      <h2>The four data types, and where logs come from</h2>
+      <p><b>Know cold:</b> the four types of security data, the Windows logs and event types, syslog severity levels, and the difference between full capture (tcpdump) and flow metadata (NetFlow).</p>
+    </div>
+    <h3>Four types of security data</h3>
+    <div class="fcards">
+      <div class="fcard"><b>Alert data</b><span>Generated by an IDS or IPS when traffic matches a known exploit signature. Snort and Suricata produce it.</span></div>
+      <div class="fcard"><b>Session and transaction data</b><span>Session: the 5-tuple (source IP, source port, destination IP, destination port, protocol), plus timing and byte counts. Transaction: the individual messages inside a session.</span></div>
+      <div class="fcard"><b>Full packet capture</b><span>Every packet, including the payload. The most detail, and the most storage. tcpdump and Wireshark.</span></div>
+      <div class="fcard"><b>Statistical data</b><span>Created by analyzing other data. Describes and <b>predicts</b> normal network behavior, so it's how you build a baseline.</span></div>
+    </div>
+    <h3>Windows logs and event types</h3>
+    <table class="model-table">
+      <thead><tr><th>Windows log</th><th>Records</th><th>Event type</th><th>Means</th></tr></thead>
+      <tbody>
+        <tr><td><b>Application</b></td><td>Events logged by applications</td><td><b>Error</b></td><td>A significant problem, such as loss of data</td></tr>
+        <tr><td><b>System</b></td><td>Drivers and system services</td><td><b>Warning</b></td><td>Not significant yet, may become a problem</td></tr>
+        <tr><td><b>Security</b></td><td>Login attempts, file and object access</td><td><b>Information</b></td><td>Successful operation of an app, driver, or service</td></tr>
+        <tr><td><b>Setup</b></td><td>Software installs, including updates</td><td><b>Success / Failure Audit</b></td><td>An audited security access attempt that succeeded or failed</td></tr>
+      </tbody>
+    </table>
+    <h3>Syslog severity: 0 is the most urgent</h3>
+    <table class="model-table">
+      <thead><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead>
+      <tbody><tr><td>Emergency</td><td>Alert</td><td>Critical</td><td>Error</td><td>Warning</td><td>Notice</td><td>Informational</td><td>Debugging</td></tr></tbody>
+    </table>
+    <p>Memory aid, 0 to 7: "<b>E</b>very <b>A</b>wesome <b>C</b>isco <b>E</b>ngineer <b>W</b>ill <b>N</b>eed <b>I</b>ce-cream <b>D</b>aily." A syslog message has three parts: <b>PRI</b> (facility + severity), <b>HEADER</b> (timestamp, hostname), and <b>MSG</b>.</p>
+    <h3>Network logs and tools</h3>
+    <div class="fcards">
+      <div class="fcard"><b>tcpdump</b><span>Command-line packet analyzer. Captures full packets, including content. <code>-w</code> writes a pcap file for Wireshark.</span></div>
+      <div class="fcard"><b>NetFlow</b><span>Metadata about each flow, <b>not the content</b>. A flow is one-way packets sharing a 5-tuple. Who talked to whom, when, how much.</span></div>
+      <div class="fcard"><b>SIEM</b><span>Collects logs in one place: aggregation, correlation, forensic analysis, reporting. Splunk, and Security Onion with ELK.</span></div>
+      <div class="fcard"><b>Cisco AVC</b><span>Identifies applications, not just ports. Its Application Recognition module uses <b>NBAR2</b>. Others: Metrics Collection, Management and Reporting, Control.</span></div>
+      <div class="fcard"><b>Proxy and content filter logs</b><span>Proxies record every request (user, URL, time, user agent). ESA logs email, WSA logs web, Cisco Umbrella logs DNS.</span></div>
+      <div class="fcard"><b>NGFW events</b><span>Connection, intrusion, host/endpoint, network discovery, and NetFlow events.</span></div>
+    </div>
+    <div class="callout">
+      <b>Exam traps.</b> Severity <b>0</b>, not 7, is the most urgent. The <b>Security</b> log records login attempts. "Describes or predicts behavior" means <b>statistical</b> data. If an answer says NetFlow captures the full packet contents, it's wrong; that's tcpdump.
+    </div>
+    <div class="callout xref">Full detail: <a href="IT121_Session12.html#datatypes">Session 12, Types of Security Data</a>, <a href="IT121_Session12.html#endlogs">End Device Logs</a>, and <a href="IT121_Session12.html#netlogs">Network Logs</a>.</div>
+  </section>
+
+  <!-- ── MODULE 21 ── -->
+  <section id="m21">
+    <div class="section-head">
+      <p class="kicker">Module 21 · Evaluating Alerts</p>
+      <h2>Where alerts come from, and how you judge them</h2>
+      <p><b>Know cold:</b> which Security Onion tools detect and which ones you investigate with, the two halves of a Snort rule, and the four alert classifications.</p>
+    </div>
+    <h3>Security Onion tools</h3>
+    <table class="model-table">
+      <thead><tr><th>Tool</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr><td><b>Snort</b></td><td>Network IDS using rules and signatures. <b>PulledPork</b> downloads new Snort rules automatically</td></tr>
+        <tr><td><b>Suricata</b></td><td>Signature-based NIDS, can run inline as an IPS, multithreaded</td></tr>
+        <tr><td><b>Zeek</b> (formerly Bro)</td><td>Behavior-based NIDS using policy scripts. Also writes detailed transaction logs</td></tr>
+        <tr><td><b>OSSEC / Wazuh</b></td><td><b>Host-based</b> IDS: file integrity, log, and process monitoring, rootkit detection</td></tr>
+        <tr><td><b>Sguil</b></td><td>The analyst's console: one queue to investigate, classify, escalate, or retire alerts. High <b>CNT</b> = the same alert fired many times</td></tr>
+        <tr><td><b>Kibana</b></td><td>Dashboard over Elasticsearch data, for searching and visualizing</td></tr>
+        <tr><td><b>Wireshark</b></td><td>Opens the full packet capture behind an alert</td></tr>
+      </tbody>
+    </table>
+    <h3>Snort rule: header, then options</h3>
+    <pre class="log">alert tcp $EXTERNAL_NET any -> $HOME_NET 80 (msg:"..."; content:"..."; sid:1000001; rev:1;)</pre>
+    <p>The <b>header</b> says what traffic to watch: action, protocol, source, direction (<code>-></code> means source to destination), destination. The <b>options</b> say what to match and what to call it: <code>msg</code>, <code>content</code>, <code>reference</code>, <code>classtype</code>, <code>sid</code> (the rule's unique ID) and <code>rev</code> (its revision). Local custom rules use sid 1,000,000 and up.</p>
+    <h3>The four classifications</h3>
+    <table class="model-table">
+      <thead><tr><th></th><th>Attack really happened</th><th>No attack</th></tr></thead>
+      <tbody>
+        <tr><td><b>Alert fired</b></td><td><b>True positive</b>: escalate it</td><td><b>False positive</b>: harmless traffic (a benign trigger). Tune the rules</td></tr>
+        <tr><td><b>No alert</b></td><td><b>False negative</b>: the most dangerous. Often found later by <b>retrospective security analysis</b></td><td><b>True negative</b>: normal traffic, correctly ignored</td></tr>
+      </tbody>
+    </table>
+    <div class="fcards">
+      <div class="fcard"><b>Deterministic analysis</b><span>Assumes every step of an exploit succeeds. Describes the <b>worst case</b>, from known facts such as standard ports.</span></div>
+      <div class="fcard"><b>Probabilistic analysis</b><span>Estimates how <b>likely</b> each next step is. Used in real time, and for exploits that use dynamic ports.</span></div>
+    </div>
+    <div class="callout">
+      <b>Exam traps.</b> "Positive/negative" describes whether an alert fired; "true/false" describes whether it was right. Retrospective security analysis runs <b>new</b> rules or threat intelligence against <b>old</b>, archived data. OSSEC is host-based; Snort, Suricata, and Zeek are network-based.
+    </div>
+    <div class="callout xref">Full detail: <a href="IT121_Session13.html#sources">Session 13, Sources of Alerts</a> and <a href="IT121_Session13.html#evaluation">Overview of Alert Evaluation</a>.</div>
+  </section>
+
+  <!-- ── MODULE 22 ── -->
+  <section id="m22">
+    <div class="section-head">
+      <p class="kicker">Module 22 · Governance and Compliance</p>
+      <h2>Who decides, what the rules say, and which laws apply</h2>
+      <p><b>Know cold:</b> the data owner vs. custodian split, the policy document hierarchy, which law protects which data, and the main frameworks.</p>
+    </div>
+    <h3>Governance and data roles</h3>
+    <p><b>Governance</b> is oversight that makes sure risks are adequately mitigated: accountability, and aligning security with business goals and compliance. Senior leadership, often through a CISO, is accountable.</p>
+    <div class="fcards">
+      <div class="fcard"><b>Data owner</b><span>Assigns the data's <b>classification</b> and decides who may access it. Usually a business manager.</span></div>
+      <div class="fcard"><b>Data custodian</b><span><b>Implements</b> the controls the owner decided: backups, permissions, encryption. Usually IT.</span></div>
+      <div class="fcard"><b>Controller / processor</b><span>The controller decides why and how personal data is processed; the processor does it on the controller's behalf.</span></div>
+      <div class="fcard"><b>Steward / DPO</b><span>The steward makes sure data meets business and regulatory needs. The DPO oversees the data protection strategy.</span></div>
+    </div>
+    <h3>Policy documents and people policies</h3>
+    <table class="model-table">
+      <thead><tr><th>Document</th><th>What it is</th></tr></thead>
+      <tbody>
+        <tr><td><b>Policy</b></td><td>High-level goals and rules, approved by leadership. Mandatory</td></tr>
+        <tr><td><b>Standard</b></td><td>Specific, mandatory requirements that support a policy</td></tr>
+        <tr><td><b>Procedure</b></td><td>Step-by-step instructions</td></tr>
+        <tr><td><b>Guideline</b></td><td>Recommendations. <b>Not</b> mandatory</td></tr>
+      </tbody>
+    </table>
+    <p>People policies: <b>need to know</b> (the principle in U.S. government access control models), <b>separation of duties</b>, <b>job rotation</b>, <b>mandatory vacations</b>, the <b>acceptable use policy (AUP)</b>, and security awareness training.</p>
+    <h3>Laws and standards</h3>
+    <table class="model-table">
+      <thead><tr><th>Law</th><th>Protects or covers</th></tr></thead>
+      <tbody>
+        <tr><td><b>HIPAA</b></td><td>Patients' health information</td></tr>
+        <tr><td><b>GLBA</b></td><td>Personal financial information at financial institutions, including sharing with third parties</td></tr>
+        <tr><td><b>SOX</b></td><td>Accuracy of public companies' financial records</td></tr>
+        <tr><td><b>FERPA</b></td><td>Students' education records</td></tr>
+        <tr><td><b>PCI DSS</b></td><td>Cardholder data. An industry standard, <b>not a law</b></td></tr>
+        <tr><td><b>CFAA</b></td><td>Crime to knowingly access a computer without authorization, including government computers</td></tr>
+        <tr><td><b>ECPA</b></td><td>Intercepting electronic communications</td></tr>
+        <tr><td><b>CIPA / COPPA</b></td><td>CIPA: internet filtering in funded schools and libraries. COPPA: online data from children under 13</td></tr>
+        <tr><td><b>FISMA</b></td><td>Security programs at federal agencies</td></tr>
+        <tr><td><b>GDPR</b></td><td>Personal data of people in the EU, wherever it's handled</td></tr>
+      </tbody>
+    </table>
+    <p><b>Ethics:</b> to make informed ethical decisions, a professional must understand the <b>laws</b> governing the data and the organization's <b>legitimate interests</b>. Liability can be personal, corporate, or international.</p>
+    <h3>Frameworks</h3>
+    <div class="fcards">
+      <div class="fcard"><b>ISO/IEC 27000</b><span>Standards for an ISMS. 27001 = requirements (certifiable). 27002 = catalog of controls.</span></div>
+      <div class="fcard"><b>CIS Critical Security Controls</b><span>Prioritized controls based on the <b>latest information about common attacks</b>, plus platform benchmarks.</span></div>
+      <div class="fcard"><b>Cloud Security Alliance</b><span>Security guidance for organizations using cloud computing.</span></div>
+      <div class="fcard"><b>NICE Workforce Framework</b><span>Seven categories of cybersecurity work. SOC analysts are in <b>Protect and Defend</b>. <b>Analyze</b> reviews incoming information for intelligence value.</span></div>
+    </div>
+    <div class="callout">
+      <b>Exam traps.</b> The <b>owner</b> classifies; the <b>custodian</b> carries it out. FERPA is students, GLBA is finance, HIPAA is health. Pen tests and red team exercises are how organizations <b>evaluate</b> whether their controls actually work.
+    </div>
+    <div class="callout xref">Full detail: <a href="IT121_Session13.html#governance">Session 13, Governance</a>, <a href="IT121_Session13.html#ethics">Ethics</a>, and <a href="IT121_Session13.html#frameworks">Frameworks</a>.</div>
+  </section>
+
+  <!-- ── MODULE 23 ── -->
+  <section id="m23">
+    <div class="section-head">
+      <p class="kicker">Module 23 · Network Security Testing</p>
+      <h2>Test your own defenses first</h2>
+      <p><b>Know cold:</b> which tool does what, the testing techniques, and the four phases of a penetration test.</p>
+    </div>
+    <h3>Commands and tools</h3>
+    <table class="model-table">
+      <thead><tr><th>Command or tool</th><th>Used for</th></tr></thead>
+      <tbody>
+        <tr><td><code>netstat</code></td><td>Active connections and listening ports on the host</td></tr>
+        <tr><td><code>nslookup</code> / <code>tracert</code> / <code>arp -a</code></td><td>DNS lookups / the path to a destination / the ARP cache</td></tr>
+        <tr><td><code>nbtstat</code></td><td>Troubleshooting Windows <b>NetBIOS</b> name resolution</td></tr>
+        <tr><td><b>Nmap / Zenmap</b></td><td>Network scanner: hosts, open ports, services, OS. Can use <b>decoy hosts</b> to hide the scan's source</td></tr>
+        <tr><td><b>SuperScan</b></td><td>Windows port scanner</td></tr>
+        <tr><td><b>Nessus</b></td><td>Vulnerability scanner</td></tr>
+        <tr><td><b>Tripwire</b></td><td>Validates IT configurations against policy and compliance standards</td></tr>
+        <tr><td><b>L0phtcrack</b></td><td>Password auditing and recovery</td></tr>
+        <tr><td><b>Metasploit</b></td><td>Penetration testing framework for developing and running exploits</td></tr>
+      </tbody>
+    </table>
+    <p>Testing techniques: network scanning, vulnerability scanning (a <b>credentialed</b> scan logs in, so it gathers more and gives fewer false positives and negatives), password cracking, log review, integrity checkers, and penetration testing. <b>SOAR</b> platforms collect threat data automatically and respond to low-level events without a human.</p>
+    <h3>Penetration testing</h3>
+    <div class="fcards">
+      <div class="fcard"><b>1 · Planning</b><span>Goals, scope, rules of engagement. Written permission.</span></div>
+      <div class="fcard"><b>2 · Discovery</b><span>Reconnaissance. <b>Passive</b>: no contact with the target (public sites, social media). <b>Active</b>: touches the target (port scans).</span></div>
+      <div class="fcard"><b>3 · Attack</b><span>Exploit what discovery found.</span></div>
+      <div class="fcard"><b>4 · Reporting</b><span>Findings, risk, and how to fix them.</span></div>
+    </div>
+    <p>Black box: no inside knowledge. Gray box: some. White box: full knowledge. A red team plays the adversary; the blue team defends.</p>
+    <div class="callout">
+      <b>Exam traps.</b> Finding a password posted on social media is <b>passive</b> recon. Reconnaissance belongs to the <b>Discovery</b> phase. Nessus finds vulnerabilities; Metasploit exploits them.
+    </div>
+    <div class="callout xref">Full detail: <a href="IT121_Session15.html#testing">Session 15, Network Security Testing</a> and <a href="IT121_Session15.html#pentest">Penetration Testing</a>.</div>
+  </section>
+
+  <!-- ── MODULE 24 ── -->
+  <section id="m24">
+    <div class="section-head">
+      <p class="kicker">Module 24 · Threat Intelligence</p>
+      <h2>Who shares information about threats, and how</h2>
+      <p><b>Know cold:</b> match each organization and service to what it does. This module is almost entirely matching questions.</p>
+    </div>
+    <table class="model-table">
+      <thead><tr><th>Name</th><th>What it is</th></tr></thead>
+      <tbody>
+        <tr><td><b>SANS</b></td><td>Training and research. Runs the <b>Internet Storm Center</b>, a free early-warning system</td></tr>
+        <tr><td><b>MITRE</b></td><td>Maintains the <b>CVE</b> list and the <b>ATT&amp;CK</b> knowledge base</td></tr>
+        <tr><td><b>FIRST</b></td><td>Helps incident response teams worldwide collaborate and share information</td></tr>
+        <tr><td><b>ISC2</b></td><td>Vendor-neutral education and certifications such as the CISSP</td></tr>
+        <tr><td><b>CIS / MS-ISAC</b></td><td>24x7 threat warnings and incident help for state, local, tribal, and territorial governments</td></tr>
+        <tr><td><b>Cisco Talos</b></td><td>Large commercial threat intelligence team feeding Cisco products</td></tr>
+        <tr><td><b>FireEye</b> (now Trellix)</td><td>Signature-less engine that blocks zero-day attacks. The company has since been renamed Trellix; the exam still says FireEye</td></tr>
+        <tr><td><b>AIS</b></td><td>DHS's free <b>Automated Indicator Sharing</b>: real-time exchange of threat indicators between government and the private sector</td></tr>
+        <tr><td><b>CVE</b></td><td>A dictionary giving each publicly known vulnerability a standard ID</td></tr>
+        <tr><td><b>STIX</b></td><td>A standard <b>format</b> for describing threat information</td></tr>
+        <tr><td><b>TAXII</b></td><td>The <b>protocol</b>, over HTTPS, that carries STIX data</td></tr>
+        <tr><td><b>CybOX</b></td><td>Describes observable network events. Now part of STIX</td></tr>
+      </tbody>
+    </table>
+    <p><b>Indicators of compromise (IOCs)</b> are concrete evidence of an attack: malicious IP addresses, domains, file hashes, unusual registry changes. A <b>threat intelligence platform (TIP)</b> gathers many feeds into one place.</p>
+    <div class="callout">
+      <b>Exam traps.</b> STIX is the <b>format</b>, TAXII is the <b>transport</b>. MITRE runs CVE; NIST's NVD publishes the CVSS scores for them.
+    </div>
+    <div class="callout xref">Full detail: <a href="IT121_Session15.html#intel">Session 15, Threat Intelligence</a>.</div>
+  </section>
+
+  <!-- ── MODULE 25 ── -->
+  <section id="m25">
+    <div class="section-head">
+      <p class="kicker">Module 25 · Endpoint Vulnerability Assessment</p>
+      <h2>Know normal, score weaknesses, manage devices</h2>
+      <p><b>Know cold:</b> what goes in a network profile and a server profile, the CVSS metric groups and severity ranges, and the vulnerability management life cycle.</p>
+    </div>
+    <h3>Profiling</h3>
+    <div class="fcards">
+      <div class="fcard"><b>Network profile</b><span><b>Session duration</b> (start to end of a data flow), <b>total throughput</b>, <b>ports used</b>, <b>critical asset address space</b>.</span></div>
+      <div class="fcard"><b>Server profile</b><span><b>Listening ports</b>, <b>user accounts</b>, <b>service accounts</b>, <b>software environment</b>.</span></div>
+    </div>
+    <h3>CVSS</h3>
+    <p>Three metric groups: <b>Base</b> (the vulnerability itself, split into Exploitability and Impact metrics), <b>Temporal</b> (changes over time, such as a patch or exploit code becoming available), and <b>Environmental</b> (adjusted for one organization).</p>
+    <table class="model-table">
+      <thead><tr><th>Base metric</th><th>Asks</th></tr></thead>
+      <tbody>
+        <tr><td>Attack vector (AV)</td><td>How close the attacker must be: network, adjacent, local, physical</td></tr>
+        <tr><td>Attack complexity (AC)</td><td>Conditions beyond the attacker's control</td></tr>
+        <tr><td>Privileges required (PR)</td><td>Access the attacker needs first</td></tr>
+        <tr><td>User interaction (UI)</td><td>Whether a victim must do something, such as click a link</td></tr>
+        <tr><td>Scope (S)</td><td>Whether it can affect components beyond the vulnerable one</td></tr>
+        <tr><td>C / I / A impact</td><td>The <b>Impact</b> metrics: effect on confidentiality, integrity, availability</td></tr>
+      </tbody>
+    </table>
+    <table class="model-table">
+      <thead><tr><th>0.0</th><th>0.1–3.9</th><th>4.0–6.9</th><th>7.0–8.9</th><th>9.0–10.0</th></tr></thead>
+      <tbody><tr><td>None</td><td>Low</td><td>Medium</td><td>High</td><td>Critical</td></tr></tbody>
+    </table>
+    <h3>Vulnerability management life cycle</h3>
+    <p><b>Discover</b> (inventory, baseline) → <b>Prioritize assets</b> (group them, assign business value) → <b>Assess</b> (baseline risk profile) → <b>Report</b> → <b>Remediate</b> → <b>Verify</b>.</p>
+    <p>Device management: <b>asset management</b> (track every asset), <b>MDM</b> (enforce security on phones and tablets, including remote wipe), <b>configuration management</b>, and <b>enterprise patch management</b> (agent-based, agentless scanning, or passive monitoring).</p>
+    <div class="callout">
+      <b>Exam traps.</b> A 9.5 is <b>Critical</b>, not High. "Victim had to click" is <b>User interaction</b>. The step that assigns business value is <b>Prioritize assets</b>, not Assess.
+    </div>
+    <div class="callout xref">Full detail: <a href="IT121_Session15.html#profiling">Session 15, Profiling</a>, <a href="IT121_Session15.html#cvss">CVSS</a>, and <a href="IT121_Session15.html#devmgmt">Secure Device Management</a>. Hands-on: <a href="labs/cvss.html">CVSS lab</a>.</div>
+  </section>
+
+  <!-- ── MODULE 26 ── -->
+  <section id="m26">
+    <div class="section-head">
+      <p class="kicker">Module 26 · Risk Management and Security Controls</p>
+      <h2>Measure risk, respond to it, choose controls</h2>
+      <p><b>Know cold:</b> the four risk management steps, the four responses, the SLE and ALE formulas, and the control types.</p>
+    </div>
+    <p><b>Risk management steps:</b> <b>Frame</b> (identify threats, set the context) → <b>Assess</b> → <b>Respond</b> → <b>Monitor</b>.</p>
+    <table class="model-table">
+      <thead><tr><th>Response</th><th>Meaning</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><b>Avoidance</b> (elimination)</td><td>Stop the risky activity</td><td>Don't store card numbers at all</td></tr>
+        <tr><td><b>Mitigation</b> (reduction)</td><td>Lower likelihood or impact with controls</td><td>Add MFA, patch</td></tr>
+        <tr><td><b>Transfer</b> (sharing)</td><td>Shift risk to a third party</td><td>Buy cyber insurance</td></tr>
+        <tr><td><b>Acceptance</b> (retention)</td><td>Knowingly live with it</td><td>Leave a low-value test server alone</td></tr>
+      </tbody>
+    </table>
+    <h3>Quantitative risk: two formulas</h3>
+    <pre class="log">SLE = AV × EF      (asset value × exposure factor)
+ALE = SLE × ARO    (single loss expectancy × annualized rate of occurrence)
+ARO = 12 ÷ months between events   (every 24 months → 0.5; every 4 months → 3)
+
+Example: AV $50,000, EF 40%, ARO 0.5
+  SLE = 50,000 × 0.40 = $20,000
+  ALE = 20,000 × 0.5  = $10,000 per year</pre>
+    <p><b>Qualitative</b> analysis uses low/medium/high ratings and a likelihood × impact matrix instead of dollars.</p>
+    <h3>Control types</h3>
+    <div class="fcards">
+      <div class="fcard"><b>Preventive</b><span>Stops it before it happens: firewalls, locks, MFA.</span></div>
+      <div class="fcard"><b>Deterrent</b><span>Discourages the attempt: login warning banners, visible cameras.</span></div>
+      <div class="fcard"><b>Detective</b><span>Spots it during or after: IDS, log review.</span></div>
+      <div class="fcard"><b>Corrective</b><span>Fixes the problem after a violation: quarantine, patch.</span></div>
+      <div class="fcard"><b>Recovery</b><span>Restores capability: backups, fault-tolerant storage.</span></div>
+      <div class="fcard"><b>Compensative</b><span>An alternative when the main control isn't possible.</span></div>
+    </div>
+    <div class="callout">
+      <b>Exam traps.</b> Insurance is <b>transfer</b>. The <b>first</b> risk management step is <b>Frame</b>. A warning banner is <b>deterrent</b>, not preventive. Backups are <b>recovery</b> controls.
+    </div>
+    <div class="callout xref">Full detail: <a href="IT121_Session15.html#risk">Session 15, Risk Management</a> and <a href="IT121_Session15.html#controls">Security Controls</a>.</div>
+  </section>
+
+  <!-- ── MODULE 27 ── -->
+  <section id="m27">
+    <div class="section-head">
+      <p class="kicker">Module 27 · Digital Forensics and Incident Analysis and Response</p>
+      <h2>Evidence, attack models, and incident response</h2>
+      <p><b>Know cold:</b> this is the biggest module and the most tested. Know the order of every list below.</p>
+    </div>
+    <h3>Forensics</h3>
+    <div class="fcards">
+      <div class="fcard"><b>NIST forensic process (SP 800-86)</b><span>Collection → <b>Examination</b> (extract the relevant data) → Analysis (draw conclusions) → Reporting.</span></div>
+      <div class="fcard"><b>Evidence types</b><span><b>Best</b>: original state. <b>Corroborating</b>: supports other evidence. <b>Indirect</b> (circumstantial): suggests a conclusion with other facts.</span></div>
+      <div class="fcard"><b>Order of volatility</b><span>Collect first: CPU registers and cache → routing table, ARP cache, process table, RAM → temp file systems → hard drives → remote logs → topology → archival media.</span></div>
+      <div class="fcard"><b>Chain of custody</b><span>The documented record of who handled evidence, when, and where. Work on a copy, use write blockers, record a hash.</span></div>
+    </div>
+    <h3>Cyber Kill Chain (Lockheed Martin)</h3>
+    <table class="model-table">
+      <thead><tr><th>#</th><th>Step</th><th>The attacker…</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><b>Reconnaissance</b></td><td>Researches the target</td></tr>
+        <tr><td>2</td><td><b>Weaponization</b></td><td>Pairs an exploit with a payload</td></tr>
+        <tr><td>3</td><td><b>Delivery</b></td><td>Sends it: phishing, malicious site, USB</td></tr>
+        <tr><td>4</td><td><b>Exploitation</b></td><td>The exploit runs</td></tr>
+        <tr><td>5</td><td><b>Installation</b></td><td>Installs a backdoor to stay in</td></tr>
+        <tr><td>6</td><td><b>Command and control</b></td><td>Opens a channel to its CnC server</td></tr>
+        <tr><td>7</td><td><b>Actions on objectives</b></td><td>Steals, encrypts, or destroys</td></tr>
+      </tbody>
+    </table>
+    <h3>Diamond Model</h3>
+    <p>Four corners: <b>Adversary</b>, <b>Capability</b> (the tool or technique used against the victim), <b>Infrastructure</b> (IPs, domains, email accounts used to deliver it), and <b>Victim</b>. Meta-features: timestamp, phase, result, direction, methodology, and <b>resources</b> (software, knowledge, credentials, funding). Events linked in order form an <b>activity thread</b>.</p>
+    <h3>Incident response (NIST SP 800-61r2)</h3>
+    <div class="fcards">
+      <div class="fcard"><b>CSIRC elements</b><span><b>Policy</b> (how incidents are handled, severity ratings), <b>Plan</b> (strategy, communication, <b>metrics</b>), <b>Procedures</b> (technical steps).</span></div>
+      <div class="fcard"><b>1 · Preparation</b><span>Build the team, train, gather tools.</span></div>
+      <div class="fcard"><b>2 · Detection and Analysis</b><span>Precursors (may happen) and indicators (has happened). Decide if it's real; prioritize.</span></div>
+      <div class="fcard"><b>3 · Containment, Eradication, and Recovery</b><span>Stop the spread, <b>remove the malware</b>, restore systems.</span></div>
+      <div class="fcard"><b>4 · Post-Incident Activity</b><span>Lessons learned, keep evidence, improve.</span></div>
+    </div>
+    <h3>Disaster recovery</h3>
+    <p>The <b>DRP</b> restores IT systems and data. The <b>BCP</b> is broader and includes the DRP, plus moving critical systems to another location and succession planning. Backups: <b>full</b> (everything), <b>incremental</b> (changes since the last backup of any kind), <b>differential</b> (changes since the last full). Back up network devices too: <code>copy running-config tftp:</code>.</p>
+    <div class="callout">
+      <b>Exam traps.</b> CnC channel + admin access = <b>command and control</b>, step 6. RAM is collected <b>before</b> the hard drive. "Extracting relevant information" is <b>Examination</b>, not Analysis. Metrics for measuring IR live in the <b>Plan</b>. Removing malware is the <b>Containment, Eradication, and Recovery</b> phase.
+    </div>
+    <div class="callout xref">Full detail: <a href="IT121_Session15.html#forensics">Session 15, Forensics</a>, <a href="IT121_Session15.html#killchain">Kill Chain</a>, <a href="IT121_Session15.html#diamond">Diamond Model</a>, <a href="IT121_Session15.html#ir">Incident Response</a>, and <a href="IT121_Session15.html#dr">Disaster Recovery</a>. Hands-on: <a href="labs/kill-chain.html">Kill Chain lab</a>.</div>
+  </section>
+
+  <!-- ── NEXT ── -->
+  <section id="next">
+    <div class="section-head">
+      <p class="kicker">Check yourself</p>
+      <h2>Now test yourself</h2>
+      <p>The <a href="IT121_PracticeFinal.html#m19-27">practice final</a> opens with Modules 19–27 already selected. Drill those until you're scoring 70% or better, then take the full practice final, which draws from all 27 modules like the real exam. For Modules 1–18, the <a href="IT121_Session08.html">midterm review</a> and <a href="IT121_Session16.html">final exam review</a> pages have flashcards and worked examples.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>IT121 · Cybersecurity Essentials · Catch-up review of Modules 19–27. Next: the <a href="IT121_PracticeFinal.html">practice final</a>.</p>
+  </div>
+</footer>
+
+<button id="backToTop" class="back-to-top" aria-label="Back to top" title="Back to top">↑</button>
+
+<script>
+  const backToTop = document.getElementById('backToTop');
+  function toggleBackToTop(){ backToTop.classList.toggle('show', window.scrollY > 480); }
+  window.addEventListener('scroll', toggleBackToTop, {passive:true});
+  toggleBackToTop();
+  backToTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+</script>
+</body>
+</html>
